@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>TechZone</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="checkout.html">checkout</a>
+<a href="login.html">Login</a>
+  </div>
+</nav>
+
+<div class="checkout-container">
+  <h1>Checkout</h1>
+
+  <!-- CART SUMMARY -->
+  <div id="order-summary"></div>
+  <h2 id="order-total"></h2>
+
+  <!-- FORM -->
+  <form onsubmit="placeOrder(event)">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="text" placeholder="Address" required>
+    <input type="text" placeholder="Phone Number" required>
+
+    <button type="submit">Place Order</button>
+  </form>
+</div>
+
+<script>
+/* PRODUCTS (same as cart) */
+const products = [
+  {id:1,name:"iPhone 13",price:800},
+  {id:2,name:"Gaming Laptop",price:1500},
+  {id:3,name:"Wireless Headphones",price:200},
+  {id:4,name:"Smart Watch",price:250},
+  {id:5,name:"Mechanical Keyboard",price:120},
+  {id:6,name:"Wireless Mouse",price:60},
+  {id:7,name:"Gaming Controller",price:45},
+  {id:8,name:" Desktop Computer",price:850}
+];
+
+/* GET CART */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const summary = document.getElementById("order-summary");
+const totalEl = document.getElementById("order-total");
+
+let total = 0;
+
+/* DISPLAY ORDER SUMMARY */
+cart.forEach(item=>{
+  const p = products.find(x=>x.id === item.id);
+  if(!p) return;
+
+  let itemTotal = p.price * item.qty;
+  total += itemTotal;
+
+  summary.innerHTML += `
+    <div class="card">
+      <h3>${p.name}</h3>
+      <p>Qty: ${item.qty}</p>
+      <p>Price: $${p.price}</p>
+      <p>Total: $${itemTotal}</p>
+    </div>
+  `;
+});
+
+totalEl.innerText = "Total Amount: $" + total;
+
+/* PLACE ORDER */
+function placeOrder(e){
+  e.preventDefault();
+
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+
+  // clear cart
+  localStorage.removeItem("cart");
+
+  alert("✅ Order placed successfully!");
+
+  window.location.href = "index.html";
+}
+</script>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>TechZone</h3>
+      <p>Your trusted electronics store for modern gadgets and smart devices.</p>
+    </div>
+
+    <div class="footer-box">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Support</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+      <a href="#">FAQ</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Follow Us</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 TechZone. All Rights Reserved.</p>
+  </div>
+
+</footer>
+</body>
+</html>
